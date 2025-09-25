@@ -1,0 +1,2 @@
+data_dir : "Path_to_totalsegmentator_dataset"
+output_dir : "Path_to_totalsegmentator_dataset_output"

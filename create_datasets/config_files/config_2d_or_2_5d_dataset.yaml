@@ -1,0 +1,7 @@
+k_ct_path : 'D:\femur_sr_dataset\clinical_ct_preprocessed'
+x_ct_path : 'D:\femur_sr_dataset\xtreme_ct_preprocessed'
+bone_mask_path : 'D:\femur_sr_dataset\bone_mask'
+
+mode : '2_5d'  # '2d' or '2_5d'
+
+output_dir : 'D:\femur_sr_dataset'

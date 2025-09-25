@@ -1,0 +1,58 @@
+root_dir : ''
+data_dir : ''
+
+exp_name : 'LDM_SR_LR_02'#'Real_ESRGAN_2D_Patches_01' #'AutoencoderKL_2D_Patch_01'
+
+device_nr : 4
+batch_size : 12
+
+latent_size : [64,64]
+spatial_size : [256,256]
+
+cache_rate : 0.5
+num_workers : 0
+num_samples : 10000
+shuffle_samples : False
+use_wandb: True
+
+num_inference_steps: 1000
+
+spatial_dims: 2
+
+autoencoderkl:
+  spatial_dims: 2
+  in_channels: 1
+  out_channels: 1
+  num_channels: [128,256,512]
+  latent_channels: 6
+  num_res_blocks: 2
+  norm_num_groups: 32
+  attention_levels: [ False, False, False]
+  weights : '/views/data-acc/RW/sukin707/Superresolution/AutoencoderKL_64x64x3_2D_Patches_0_1_02/models/autoencoderkl_ssim.pth'
+  weights_lr : '/views/data-acc/RW/sukin707/Superresolution/AutoencoderKL_64x64x6_2D_LR_0_1_01/models/autoencoderkl_ssim.pth'
+
+
+autoencoderkllr:
+  params:
+    spatial_dims: 2
+    in_channels: 1
+    out_channels: 1
+    channels: [128,256,512,512]
+    latent_channels: 6
+    num_res_blocks: 2
+    norm_num_groups: 32
+    attention_levels: [ False, False, False, False]
+  weights : '' #'/view
+
+diffusion_model:
+  spatial_dims: 2
+  in_channels: 12
+  out_channels: 6
+  num_res_blocks: 2
+  channels: [256, 256, 512, 1024]
+  attention_levels: [False, False, True, True]
+  num_head_channels: [0, 0, 64, 64]
+
+lr: 0.00001
+n_epoch : 100
+val_interval : 1

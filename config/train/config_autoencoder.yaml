@@ -1,0 +1,64 @@
+root_dir : '/mnt/4TB/sukin707/Superresolution_vertebra'
+data_dir : '/mnt/4TB/sukin707/Dataset/DiagnosticBilanzNiftis'
+
+exp_name : 'AutoencoderKL_256_Vertebra_3D_18'#'Real_ESRGAN_2D_Patches_01' #'AutoencoderKL_2D_Patch_01'
+
+device_nr : 1
+batch_size : 12
+micro_batch_size : 1
+
+spatial_size : [256,256,32]
+
+cache_rate : 0
+num_workers : 16
+num_samples : 10000
+num_validation_samples : 4000
+
+use_wandb: True
+
+seed: 42
+
+n_epochs: 300
+
+scale_intensity:
+  minv: 0
+  maxv: 1
+
+g:
+  lr: 0.000004 #0.0000015 #0.0000045 #0.0000045
+
+d:
+  lr: 0.000001
+
+spatial_dims: 3
+autoencoder_warm_up_n_epochs: 50
+dataset: 'HR2DPatches' #
+autoencoderkl:
+  spatial_dims: 3
+  in_channels: 1
+  out_channels: 1
+  num_channels: [128,256,512] #[128,128,256,256,512]
+  latent_channels: 6
+  num_res_blocks: 2 #2 #2
+  norm_num_groups: 32
+  attention_levels: [ False, False,False] # True]
+
+patchdiscriminator:
+  spatial_dims: 3
+  in_channels: 1
+  num_layers_d: 3
+  channels: 32
+
+# Loss
+perceptual_loss:
+    network: 'squeeze'#'vgg'  #alex, vgg : 2D, medicalnet_resnet10_23datasets,  medicalnet_resnet50_23datasets 3D
+    weight: 0.2 #.002 #0.0002 #.002
+    spatial_dims: 3
+    #fake_3d_ratio : 0.2
+    is_fake_3d: True
+
+kl_loss:
+    weight: 0.000001 #0.000001
+
+adv_loss:
+    weight: 0.01

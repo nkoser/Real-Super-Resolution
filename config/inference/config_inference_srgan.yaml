@@ -1,0 +1,57 @@
+root_dir: 'E:\femur_sr_dataset'
+data_dir: 'E:\femur_sr_dataset'
+
+model_dir: 'weights\SRGAN'
+
+exp_name: 'SRGAN_2D'
+
+patient_id: [ 'H114-23', 'H133-23', 'H256-23', 'H257-23', 'H143-23', 'H116-23', 'H141-23' ,'H142-23' ,'H169-23', 'H129-23' ]
+
+mode: '2D' #2D , 2.5D , (3D)
+
+sr_axis: 0 # 0: axial, 1: sagittal, 2: coronal
+
+device_nr: 0
+num_workers: 4
+spatial_size: [ 512,512 ]
+spatial_dims: 2
+
+srgan:
+  spatial_dims: 2
+
+  ema:
+    enabled: False
+    decay: 0.999
+    compiled: false
+    checkpoint:
+  g:
+    name: 'srresnet_x1'
+    in_channels: 1
+    out_channels: 1
+    channels: 64
+    num_rcb: 20
+    compiled: false
+    checkpoint: 'models/srgan_end.pth'
+
+sliding_window:
+  roi_size: [ 512,512 ]
+  sw_batch_size: 32
+  overlap: 0.125
+  mode: "gaussian"
+  sigma_scale: 0.125
+  padding_mode: "constant"
+  cval: 0.0
+  sw_device: 'cuda:0'
+  device: "cuda:0"
+  progress: true
+  cache_roi_weight_map: false
+  cpu_thresh: 128
+  buffer_steps: null
+  buffer_dim: -1
+  with_coord: false
+
+model_name: 'SRGAN'
+
+
+
+

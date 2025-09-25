@@ -1,0 +1,5 @@
+k_ct_path : 'D:\femur_sr_dataset\clinical_ct'
+x_ct_path : 'D:\femur_sr_dataset\xtreme_ct'
+bone_mask_path : 'D:\femur_sr_dataset\bone_mask'
+
+output_dir : 'D:\femur_sr_dataset'

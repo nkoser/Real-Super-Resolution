@@ -1,0 +1,56 @@
+# Paths
+root_dir : 'E:\femur_sr_dataset'
+eval_dir : 'E:\femur_sr_evaluation'
+
+exp_dir : 'experiment_name'  # Name of the experiment, will be used to create subfolders in eval_dir
+
+
+# General settings
+voxel_spacing_mm: 0.082 
+
+label_colors: 
+  "0": [0, 0, 0]      # Background
+  "1": [1, 0, 0]      # Trochanter
+  "2": [0, 1, 0]      # Femur Head
+  "3": [0, 0, 1]      # Femur Shaft
+  "4": [1, 1, 0]      # Femur Neck
+
+label_meanings:
+  "0": "Background"
+  "1": "Trochanter"
+  "2": "Femur Head"
+  "3": "Femur Shaft"
+  "4": "Femur Neck"
+
+# Template Matching
+template_matching:
+  number_of_points: 10000
+  path_templates: 'C:/Users/MartenF/py_Programs/Projects/super-resolution-cleaned/evaluation/templates'
+  ransac:
+    radius_feature: 1000
+    max_nn: 1000
+    distance_threshold_ransac: 1000
+    mutual_filter: true
+    scaling: false
+    ransac_n: 3
+    similarity_threshold: 0.9
+    max_iteration: 100000
+    confidence: 0.999
+  icp:
+    scaling: true
+    distance_threshold_icp: 100
+    relative_fitness: 1.0e-10
+    relative_rmse: 1.0e-10
+    max_iteration: 1000000
+
+# ROI Extraction
+roi_extraction:
+  roi_size: 128
+
+
+
+#roi_bone_metrics_path: '../../../Downloads/femur-superresolution-evaluation/femur-superresolution-evaluation/patient_information/roi_bone_metrics.npy'
+#save_path: '../../../Downloads/femur-superresolution-evaluation/femur-superresolution-evaluation/patient_information/split_data'
+
+#percent_test: 0.2
+#percent_val: 0.2

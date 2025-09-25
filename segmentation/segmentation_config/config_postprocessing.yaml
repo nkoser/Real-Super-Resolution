@@ -1,0 +1,5 @@
+root_dir : "views/data-acc/RW/sukin707/Dataset"
+
+k_ct_seg_dir: "/views/data-acc/RW/sukin707/Dataset/K_CT_Seg"
+output_dir: "/views/data-acc/RW/sukin707/Dataset/K_CT_Seg_full_res_postprocessed"
+k_cts_dir: "/views/data-acc/RW/sukin707/Dataset/UKE_NEU"

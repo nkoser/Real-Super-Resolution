@@ -1,0 +1,6 @@
+nnunet_raw: '/views/data-acc/RW/sukin707/nnUNet_raw'
+target_dataset_id: '72'
+target_dataset_name: 'NAME'
+images_dir: '/views/data-acc/RW/sukin707/Dataset/UKE_niftis_train'
+labels_dir: '/views/data-acc/RW/sukin707/Dataset/K_CT_Seg_full_res_postprocessed'
+max_workers: 5

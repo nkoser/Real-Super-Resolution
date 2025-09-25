@@ -1,0 +1,92 @@
+root_dir : 'E:\femur_sr_dataset'
+data_dir : 'E:\femur_sr_dataset'
+
+model_dir: 'weights\ResShift'
+
+exp_name : 'ResShift_2_5D'
+device_nr : 0
+
+patient_id : ['H114-23', 'H133-23', 'H256-23', 'H257-23', 'H143-23', 'H116-23', 'H141-23' ,'H142-23' ,'H169-23', 'H129-23']
+
+mode : '2.5D' #2D , 2.5D , (3D)
+
+num_workers : 1
+
+sr_axis : 0
+
+spatial_size : [512,512,5]
+spatial_dims: 2
+
+autoencoder:
+  params:
+    spatial_dims: 2
+    in_channels: 1
+    out_channels: 1
+    channels: [128,256,512,512]
+    latent_channels: 6
+    num_res_blocks: 2
+    norm_num_groups: 32
+    attention_levels: [ False, False, False,False]
+  weights : 'weights\Autoencoder\AutoencoderKL\models\autoencoder_end.pth'
+
+model:
+  target: models.unet.UNetModelSwin
+  checkpoint: 'model_final.pth'
+  params:
+    image_size: 64
+    in_channels: 5 #6 #1
+    model_channels: 160
+    out_channels: 6
+    attention_resolutions: [64,32,16,8]
+    dropout: 0
+    channel_mult: [1, 2, 2, 4]
+    num_res_blocks: [2, 2, 2, 2]
+    conv_resample: True
+    dims: 2
+    use_fp16: False
+    num_head_channels: 32
+    use_scale_shift_norm: True
+    resblock_updown: False
+    swin_depth: 2
+    swin_embed_dim: 192
+    window_size: 8
+    mlp_ratio: 4
+    cond_lq: True
+    lq_size: 512
+
+diffusion:
+  params:
+    sf: 1
+    schedule_name: exponential
+    schedule_kwargs:
+      power: 0.3
+    etas_end: 0.99
+    steps: 8
+    min_noise_level: 0.2
+    kappa: 2.0
+    weighted_mse: False
+    predict_type: xstart
+    timestep_respacing: ~
+    scale_factor: 1.0
+    normalize_input: True
+    latent_flag: True
+
+sliding_window:
+  roi_size: [512,512]
+  sw_batch_size: 8
+  overlap: 0.125
+  mode: "gaussian"
+  sigma_scale: 0.125
+  padding_mode: "constant"
+  cval: 0.0
+  sw_device: 'cuda:0'
+  device: "cuda:0"
+  progress: false
+  cache_roi_weight_map: false
+  cpu_thresh: 128
+  buffer_steps: null
+  buffer_dim: -1
+  with_coord: false
+
+
+model_name : 'ResShift'

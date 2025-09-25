@@ -1,0 +1,21 @@
+env_paths:
+  nnUnet_results: 'C:\Users\Niklas\PycharmProjects\super-resolution-cleaned\weights\nnUnet_results'  # directory where nnUnet results are stored
+
+
+predictor:
+  params:
+    tile_step_size: 0.5
+    use_gaussian: true
+    use_mirroring: true
+    perform_everything_on_device: true
+    verbose: false
+    verbose_preprocessing: True
+    allow_tqdm: true
+  output_dir: 'D:\femur_sr_dataset\bone_mask'  # directory where predictions are stored
+  num_workers: 1
+  device_nr: 0
+
+model:
+  model_training_output_dir: 'bone_mask\nnUNetTrainer__nnUNetPlans__3d_fullres'
+  use_folds: [ 0 ] # has to be converted to a tuple in the code
+  checkpoint_name: 'checkpoint_final.pth' #'model_final_checkpoint.model' #'checkpoint_final.pth' #'model_final_checkpoint.model' #'model_final_checkpoint.model' #'checkpoint_final.pth'

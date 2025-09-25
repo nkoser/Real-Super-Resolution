@@ -1,0 +1,4 @@
+root_dir : '/views/data-acc/RW/sukin707/Dataset/UKE_NEU'
+
+output_dir : '/views/data-acc/RW/sukin707/Dataset/UKE_K-CTs_nifti_downsampled_0.5spacing'
+spacing : [0.5, 0.5, 0.5]

@@ -1,0 +1,51 @@
+root_dir: 'E:\femur_sr_dataset'
+data_dir: 'E:\femur_sr_dataset'
+
+model_dir: 'weights\LDM'
+
+exp_name: 'Real_ESRGAN_2_5D'
+
+patient_id: [ 'H114-23', 'H133-23', 'H256-23', 'H257-23', 'H143-23', 'H116-23', 'H141-23' ,'H142-23' ,'H169-23', 'H129-23' ]
+
+mode: '2.5D' #2D , 2.5D , (3D)
+
+device_nr: 0
+num_workers: 4
+spatial_dims: 2
+upscale_factor: 1
+
+spatial_size: [ 512,512 ]
+
+sr_axis: 0
+
+model:
+  g:
+    checkpoint: 'models/esrgan_gen_end.pth'
+    type: "rrdbnet_x1"
+    in_channels: 5
+    out_channels: 1
+    channels: 64
+    growth_channels: 32
+    num_rrdb: 26
+    upscale_factor: 1
+
+sliding_window:
+  roi_size: [ 512,512 ]
+  sw_batch_size: 16
+  overlap: 0.13
+  mode: "gaussian"
+  sigma_scale: 0.125
+  padding_mode: "constant"
+  cval: 0.0
+  sw_device: "cuda:0"
+  device: "cuda:0"
+  progress: false
+  cache_roi_weight_map: false
+  cpu_thresh: 128
+  buffer_steps: null
+  buffer_dim: -1
+  with_coord: false
+
+
+model_name: 'Real-ESRGAN'
+

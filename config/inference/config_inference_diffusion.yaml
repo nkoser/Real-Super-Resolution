@@ -1,0 +1,89 @@
+root_dir: 'E:\femur_sr_dataset'
+data_dir: 'E:\femur_sr_dataset'
+
+model_dir: 'weights/LDM'
+
+exp_name: 'LDM_2D'
+
+patient_id: [ 'H114-23', 'H133-23', 'H256-23', 'H257-23', 'H143-23', 'H116-23', 'H141-23' ,'H142-23' ,'H169-23', 'H129-23' ]
+
+device_nr: 0
+scale_factor: 1.0
+sr_axis: 0
+mode: '2D' # Possible values are 2D or 2.5D
+
+num_workers: 1
+
+latent_channels: 6
+
+latent_size: [ 64,64 ]
+spatial_size: [ 512,512 ]
+
+num_inference_steps: 30
+
+spatial_dims: 2
+
+autoencoderkl:
+  params:
+    spatial_dims: 2
+    in_channels: 1
+    out_channels: 1
+    channels: [ 128,256,512,512 ]
+    latent_channels: 6
+    num_res_blocks: 2
+    norm_num_groups: 32
+    attention_levels: [ False, False, False,False ]
+  weights: 'weights\Autoencoder\AutoencoderKL\models\autoencoder_end.pth'
+
+diffusion_model:
+  spatial_dims: 2
+  in_channels: 70
+  out_channels: 6
+  num_res_blocks: 3
+  channels: [ 256, 256, 512, 1024 ]
+  attention_levels: [ False, False, True, True ]
+  num_head_channels: [ 0, 0, 64, 64 ]
+  scale_factor: 1.0
+  checkpoint: 'models/unet_diff_epoch_99.pth'
+
+
+# This was experimental, but was not used in the end
+autoencoderkllr:
+  params:
+    spatial_dims: 2
+    in_channels: 1
+    out_channels: 1
+    channels: [ 128,256,512,512 ]
+    latent_channels: 6
+    num_res_blocks: 2
+    norm_num_groups: 32
+    attention_levels: [ False, False, False, False ]
+  weights:
+
+# This was experimental, but was not used in the end
+feature_extractor:
+  params:
+    scale: 3
+    base_chn: 8
+    feature_chn: 5
+  weights:
+
+
+sliding_window:
+  roi_size: [ 512,512 ]
+  sw_batch_size: 32
+  overlap: 0.125
+  mode: "gaussian"
+  sigma_scale: 0.125
+  padding_mode: "constant"
+  cval: 0.0
+  sw_device: 'cuda:0'
+  device: "cuda:0"  # Oder "cpu"
+  progress: false
+  cache_roi_weight_map: false
+  cpu_thresh: 128
+  buffer_steps: null
+  buffer_dim: -1
+  with_coord: false
+
+model_name: 'LDM'
