@@ -11,7 +11,7 @@
 This is the official repository for the paper "Real Super-Resolution for Proximal Femur: Enhanced Computation of Structural Bone Metrics from Clinical CTs" accepted at MICCAI 2025.
 
 
-![paper_assets/Pipeline_overview.png](paper_assets/Pipeline_Overview.png)
+![paper_assets/Pipeline_overview.png](paper_assets/Pipeline_overview.png)
 
 ## Authors
 
